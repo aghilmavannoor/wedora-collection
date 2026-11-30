@@ -1,0 +1,226 @@
+/* ==========================================================================
+   NATURE VIBES — BOTANICAL VINEYARD EDITORIAL SUITE
+   Palette: Natural Ivory (#FAF7F0), Warm Linen Beige (#EFE8DA),
+            Sage Green (#73886D), Deep Olive (#42543D),
+            Terracotta Wax (#B67457), Aged Timber (#5E432C)
+   ========================================================================== */
+
+.nv-root {
+  --nv-ivory: #faf7f0;
+  --nv-beige: #efe8da;
+  --nv-beige-deep: #dfd4c0;
+  --nv-sage: #73886d;
+  --nv-olive: #42543d;
+  --nv-ink: #2c3829;
+  --nv-muted: #5f6c5a;
+  --nv-terracotta: #b67457;
+  --nv-wood: #5e432c;
+
+  position: relative;
+  min-height: 100%;
+  background: linear-gradient(180deg, #faf7f0 0%, #f1eadc 52%, #e9e0cf 100%);
+  color: var(--nv-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: clip;
+}
+
+.nv-sans {
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+}
+
+.nv-serif {
+  font-family: 'Cormorant Garamond', 'Fraunces', Georgia, serif;
+}
+
+.nv-script {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+}
+
+/* Soft botanical shadow paper card */
+.nv-paper-sheet {
+  background: radial-gradient(circle at 25% 18%, #fffdf8 0%, #faf5e9 70%, #f2ead8 100%);
+  border: 1px solid rgba(66, 84, 61, 0.22);
+  box-shadow:
+    0 24px 56px -18px rgba(44, 56, 41, 0.22),
+    inset 0 0 36px rgba(215, 198, 171, 0.22);
+}
+
+/* Realistic timber surface backdrop texture */
+.nv-timber-surface {
+  background:
+    repeating-linear-gradient(
+      3deg,
+      rgba(94, 67, 44, 0.08) 0px,
+      rgba(94, 67, 44, 0.08) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    linear-gradient(135deg, #694c33 0%, #523924 55%, #46301d 100%);
+}
+
+/* Botanical Ivory Hands Opening Stage */
+.nv-open-stage {
+  position: relative;
+  min-height: 82vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.nv-assembly {
+  position: relative;
+  width: 344px;
+  max-width: 88vw;
+  height: 226px;
+  perspective: 1450px;
+  transform-style: preserve-3d;
+}
+
+.nv-envelope {
+  position: absolute;
+  inset: 0;
+  background: #fdfaf2;
+  border: 1px solid rgba(66, 84, 61, 0.34);
+  box-shadow:
+    0 30px 64px -18px rgba(44, 56, 41, 0.34),
+    0 4px 12px rgba(44, 56, 41, 0.08);
+  transform-style: preserve-3d;
+}
+
+.nv-sage-liner {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #8ca185 0%, #5e7357 65%, #42543d 100%);
+}
+
+.nv-card-packet {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  background: #fffcf5;
+  border: 1px solid #d7ccb8;
+  box-shadow: 0 12px 28px rgba(44, 56, 41, 0.16);
+  z-index: 3;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.nv-card-flap {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  transform-style: preserve-3d;
+}
+
+.nv-flap-top {
+  bottom: calc(100% - 1px);
+  height: 86px;
+  transform-origin: bottom center;
+}
+
+.nv-flap-bottom {
+  top: calc(100% - 1px);
+  height: 78px;
+  transform-origin: top center;
+}
+
+.nv-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid #d7ccb8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+}
+
+.nv-flap-inner {
+  background: #fffcf5;
+}
+
+.nv-flap-outer {
+  background: #f2ebdc;
+  transform: rotateX(180deg);
+}
+
+.nv-hand {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.nv-hand-left {
+  bottom: -48px;
+  left: -72px;
+  width: 240px;
+  height: 290px;
+  transform-origin: 50px 290px;
+  z-index: 8;
+}
+
+.nv-hand-right {
+  top: -46px;
+  right: -56px;
+  width: 260px;
+  height: 310px;
+  transform-origin: 200px 310px;
+  z-index: 9;
+}
+
+/* Smooth organic horizontal photo scroll track */
+.nv-hscroll {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 16px 24px 32px;
+  scrollbar-width: thin;
+}
+
+.nv-hscroll-item {
+  scroll-snap-align: center;
+  flex: 0 0 min(80vw, 430px);
+}
+
+@media (max-width: 480px) {
+  .nv-hand-left {
+    width: 192px;
+    height: 232px;
+    left: -52px;
+    bottom: -36px;
+  }
+  .nv-hand-right {
+    width: 208px;
+    height: 248px;
+    right: -40px;
+    top: -34px;
+  }
+  .nv-corner-sprig {
+    width: 62px !important;
+    left: -8px !important;
+    right: -8px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-root *,
+  .nv-root *::before,
+  .nv-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

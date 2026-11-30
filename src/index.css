@@ -1,0 +1,280 @@
+/* ==========================================================================
+   WEDORA — LUXURY DIGITAL WEDDING COLLECTION DESIGN SYSTEM
+   Palette derived directly from the WEDORA card:
+   Warm Cream (#FAF4EB), Ivory Silk (#FFFDF9), Champagne (#EFE1CB),
+   Espresso Ink (#3A281C), Brushed Antique Gold (#B98E44 -> #DFC07D)
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FAF4EB;
+  --bg-ivory: #FFFDF8;
+  --bg-parchment: #F3E9D8;
+  --bg-silk: #EFE1CA;
+
+  --ink-espresso: #3A281C;
+  --ink-charcoal: #4A3729;
+  --ink-muted: #766050;
+  --ink-soft: #967F6D;
+
+  --gold-deep: #8E6522;
+  --gold-base: #B98E44;
+  --gold-bright: #D6B06A;
+  --gold-light: #F2DFB4;
+  --gold-border: rgba(185, 142, 68, 0.34);
+  --gold-border-strong: rgba(185, 142, 68, 0.62);
+
+  --gold-gradient: linear-gradient(135deg, #9A6F29 0%, #C69B4F 36%, #E8CA89 65%, #B4863C 100%);
+  --gold-foil-text: linear-gradient(120deg, #8F6722 0%, #C79D52 30%, #E7C986 52%, #B5873B 78%, #885F1E 100%);
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-script: 'Alex Brush', 'Great Vibes', cursive;
+  --font-calligraphy: 'Great Vibes', cursive;
+  --font-sans: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-card: 0 14px 40px -12px rgba(58, 40, 28, 0.12), 0 4px 14px -4px rgba(185, 142, 68, 0.1);
+  --shadow-card-hover: 0 26px 56px -14px rgba(58, 40, 28, 0.2), 0 8px 24px -6px rgba(185, 142, 68, 0.22);
+  --shadow-gold: 0 8px 28px rgba(185, 142, 68, 0.28);
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(232, 202, 137, 0.18), transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(226, 207, 178, 0.35), transparent 48%),
+    radial-gradient(circle at 50% 90%, rgba(214, 176, 106, 0.14), transparent 55%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.26;
+  background-image: radial-gradient(rgba(130, 96, 52, 0.08) 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+
+/* Gold Foil Text Effect */
+.gold-foil-script {
+  font-family: var(--font-script);
+  background: var(--gold-foil-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  animation: foilShimmer 6s ease-in-out infinite;
+}
+
+@keyframes foilShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Ornamental Divider (matching WEDORA card) */
+.wedora-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(320px, 82%);
+  margin: 0 auto;
+}
+
+.wedora-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-base), transparent);
+}
+
+.wedora-divider-star {
+  color: var(--gold-base);
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Entrance & Transition Keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ringGlow {
+  0%, 100% {
+    filter: drop-shadow(0 6px 14px rgba(185, 142, 68, 0.22));
+  }
+  50% {
+    filter: drop-shadow(0 10px 22px rgba(214, 176, 106, 0.45));
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes envelopeFlapOpen {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-168deg);
+  }
+}
+
+@keyframes curtainLeftOut {
+  from {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes curtainRightOut {
+  from {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scrollbar Refinement */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(185, 142, 68, 0.42);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 142, 68, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

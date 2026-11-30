@@ -1,0 +1,325 @@
+/* ==========================================================================
+   FLORAL ROMANCE — INTERACTIVE WATERCOLOR GARDEN INVITATION THEME
+   Palette: Blush Pink (#FCE8E8), Ivory (#FFFDF9), Soft Rose (#C97B84),
+            Champagne Gold (#C89D54), Sage Botanical (#6E846C), Berry Ink (#4A232B)
+   ========================================================================== */
+
+.fr-garden-root {
+  --fr-ivory: #FFFBF8;
+  --fr-cream: #FDF4F1;
+  --fr-blush: #FADCD9;
+  --fr-rose: #C87B84;
+  --fr-rose-deep: #8D434D;
+  --fr-ink: #4A232B;
+  --fr-muted: #7B575E;
+  --fr-sage: #6E846C;
+  --fr-gold: #C89D54;
+  --fr-gold-light: #F3DFB8;
+
+  position: relative;
+  min-height: 100%;
+  background-color: var(--fr-ivory);
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(250, 212, 214, 0.45), transparent 45%),
+    radial-gradient(circle at 86% 22%, rgba(243, 223, 184, 0.32), transparent 42%),
+    radial-gradient(circle at 20% 62%, rgba(110, 132, 108, 0.11), transparent 46%),
+    radial-gradient(circle at 82% 84%, rgba(250, 212, 214, 0.4), transparent 48%),
+    radial-gradient(rgba(165, 110, 118, 0.08) 0.8px, transparent 0.8px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+  color: var(--fr-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: clip;
+}
+
+/* Handwriting stroke / clip reveal animation */
+.fr-handwriting-line {
+  display: block;
+  overflow: hidden;
+}
+
+/* Organic Flower-Shaped Photo Frame Masks */
+.fr-petal-mask-1 {
+  border-radius: 56% 44% 58% 42% / 44% 58% 42% 56%;
+}
+.fr-petal-mask-2 {
+  border-radius: 42% 58% 44% 56% / 58% 42% 56% 44%;
+}
+.fr-petal-mask-3 {
+  border-radius: 62% 38% 46% 54% / 50% 62% 38% 50%;
+}
+.fr-petal-mask-4 {
+  border-radius: 50% 50% 35% 65% / 60% 40% 60% 40%;
+}
+
+/* Animated Floral Vine Border */
+@keyframes frVineDraw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes frButterflyFlightA {
+  0% {
+    transform: translate(-10vw, 40px) rotate(8deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate(45vw, -35px) rotate(-6deg) scale(1.05);
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(105vw, 25px) rotate(10deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes frButterflyFlightB {
+  0% {
+    transform: translate(102vw, 10px) rotate(-12deg) scaleX(-1) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate(48vw, 48px) rotate(5deg) scaleX(-1) scale(1);
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(-12vw, -20px) rotate(-8deg) scaleX(-1) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes frWingFlap {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.32);
+  }
+}
+
+@keyframes frPetalTransition {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) rotate(-4deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes frRotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes frSealHalo {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.95;
+  }
+}
+
+.fr-petal-enter {
+  animation: frPetalTransition 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fr-butterfly-a {
+  animation: frButterflyFlightA 22s ease-in-out infinite;
+}
+
+.fr-butterfly-b {
+  animation: frButterflyFlightB 27s ease-in-out 9s infinite;
+}
+
+.fr-wing {
+  transform-origin: center;
+  animation: frWingFlap 0.34s ease-in-out infinite;
+}
+
+/* Realistic Hands Opening Overlay (Blush, Ivory & Rose-Gold Edition) */
+.fr-open-overlay {
+  position: relative;
+  min-height: 82vh;
+  width: 100%;
+  background: radial-gradient(circle at center, #5A2430 0%, #321018 65%, #1E080D 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px 16px;
+}
+
+.fr-physical-assembly {
+  position: relative;
+  width: 330px;
+  max-width: 88vw;
+  height: 230px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.fr-envelope-shell {
+  position: absolute;
+  inset: 0;
+  background: #FFF7F4;
+  border-radius: 12px;
+  border: 1.5px solid #D7A86E;
+  box-shadow:
+    0 26px 65px rgba(18, 4, 8, 0.65),
+    0 0 36px rgba(235, 180, 186, 0.25);
+  transform-style: preserve-3d;
+}
+
+.fr-env-liner {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #D99B9F 0%, #B46C73 55%, #8D454D 100%);
+  overflow: hidden;
+}
+
+.fr-card-packet {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  background: linear-gradient(180deg, #FFFDFB 0%, #FFF5F3 100%);
+  border: 1.5px solid #C89D54;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(45, 16, 22, 0.28);
+  z-index: 3;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.fr-card-flap {
+  position: absolute;
+  left: -1.5px;
+  right: -1.5px;
+  transform-style: preserve-3d;
+  text-align: center;
+}
+
+.fr-card-flap-top {
+  bottom: calc(100% - 1px);
+  height: 94px;
+  transform-origin: bottom center;
+}
+
+.fr-card-flap-bottom {
+  top: calc(100% - 1px);
+  height: 84px;
+  transform-origin: top center;
+}
+
+.fr-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1.5px solid #C89D54;
+}
+
+.fr-card-flap-top .fr-flap-face {
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px dashed rgba(200, 157, 84, 0.5);
+}
+
+.fr-card-flap-bottom .fr-flap-face {
+  border-radius: 0 0 10px 10px;
+  border-top: 1px dashed rgba(200, 157, 84, 0.5);
+}
+
+.fr-flap-inner {
+  background: radial-gradient(circle at center, #FFFFFF 0%, #FFF7F5 75%, #FCECEB 100%);
+}
+
+.fr-flap-outer {
+  background: linear-gradient(135deg, #FCE9E7 0%, #F2D2D0 100%);
+  transform: rotateX(180deg);
+}
+
+.fr-hand-entity {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.fr-hand-left {
+  bottom: -48px;
+  left: -72px;
+  width: 240px;
+  height: 290px;
+  transform-origin: 50px 290px;
+  z-index: 8;
+}
+
+.fr-hand-right {
+  top: -46px;
+  right: -56px;
+  width: 260px;
+  height: 310px;
+  transform-origin: 200px 310px;
+  z-index: 9;
+}
+
+@media (max-width: 480px) {
+  .fr-hand-left {
+    width: 192px;
+    height: 232px;
+    left: -52px;
+    bottom: -36px;
+  }
+  .fr-hand-right {
+    width: 208px;
+    height: 248px;
+    right: -40px;
+    top: -34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-garden-root *,
+  .fr-garden-root *::before,
+  .fr-garden-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

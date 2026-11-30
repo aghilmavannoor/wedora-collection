@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/velvet-blossom", "destination": "/velvet-blossom/index.html" },
+    { "source": "/velvet-blossom/", "destination": "/velvet-blossom/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

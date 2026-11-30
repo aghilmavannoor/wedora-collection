@@ -1,0 +1,248 @@
+/* ==========================================================================
+   WEDORA DESIGN 02 — VELVET BLOSSOM (Plum, Silk Pearl & Rose Champagne)
+   Independent, reusable editorial wedding invitation design system.
+   ========================================================================== */
+
+:root {
+  --vb-plum: #2c1528;
+  --vb-plum-deep: #1b0b18;
+  --vb-plum-soft: #43223d;
+  --vb-pearl: #fcf8f5;
+  --vb-cashmere: #f4eae3;
+  --vb-blush: #ebd7cd;
+  --vb-ink: #281724;
+  --vb-muted: #6c5564;
+  --vb-rose: #c58b72;
+  --vb-rose-light: #e4bba8;
+  --vb-rose-deep: #9c644d;
+  --vb-sage: #5f6f65;
+
+  --vb-font-display: 'Bodoni Moda', Georgia, serif;
+  --vb-font-serif: 'Lora', Georgia, serif;
+  --vb-font-script: 'Great Vibes', cursive;
+  --vb-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vb-font-arabic: 'Scheherazade New', serif;
+}
+
+.vb-root *,
+.vb-root *::before,
+.vb-root *::after {
+  box-sizing: border-box;
+}
+
+.vb-root {
+  position: relative;
+  min-height: 100%;
+  background-color: var(--vb-pearl);
+  color: var(--vb-ink);
+  font-family: var(--vb-font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Silk & Velvet Linen Weave Textures (distinct plum & pearl weave) */
+.vb-velvet-linen {
+  background-color: var(--vb-plum);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 244, 238, 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 35%, #3f1f39 0%, #241020 65%, #190916 100%);
+}
+
+.vb-silk-linen {
+  background-color: var(--vb-pearl);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(44, 21, 40, 0.014) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(197, 139, 114, 0.022) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 15% 15%, rgba(228, 187, 168, 0.16), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(235, 215, 205, 0.22), transparent 55%);
+}
+
+/* Typography Utilities */
+.vb-display {
+  font-family: var(--vb-font-display);
+}
+.vb-serif {
+  font-family: var(--vb-font-serif);
+}
+.vb-script {
+  font-family: var(--vb-font-script);
+}
+.vb-sans {
+  font-family: var(--vb-font-sans);
+}
+.vb-arabic {
+  font-family: var(--vb-font-arabic);
+}
+
+/* Ornamental Arch Portrait Frame */
+.vb-arch {
+  border-radius: 999px 999px 14px 14px;
+}
+
+/* Keyframes & Motion System */
+@keyframes vbSpinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vb-seal-spin {
+  animation: vbSpinSlow 54s linear infinite;
+}
+
+@keyframes vbPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.32, 1.55);
+    opacity: 0;
+  }
+}
+
+.vb-pulse-ring {
+  animation: vbPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes vbKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.vb-kenburns {
+  animation: vbKenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes vbPetalDrift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(48px, 108vh, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.vb-petal {
+  animation: vbPetalDrift linear infinite;
+  will-change: transform;
+}
+
+@keyframes vbScrollDrop {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(210%);
+  }
+}
+
+.vb-scroll-drop {
+  animation: vbScrollDrop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes vbEqBar {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 15px;
+  }
+}
+
+.vb-eq-bar {
+  animation: vbEqBar 1s ease-in-out infinite;
+}
+
+@keyframes vbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vb-fade-up {
+  animation: vbFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vbSoftFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.vb-float {
+  animation: vbSoftFloat 4.8s ease-in-out infinite;
+}
+
+/* Scroll Reveal Helper */
+.vb-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vb-reveal.vb-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Utilities */
+.vb-desktop-only {
+  display: flex;
+}
+.vb-mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .vb-desktop-only {
+    display: none !important;
+  }
+  .vb-mobile-only {
+    display: inline-flex !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vb-kenburns,
+  .vb-seal-spin,
+  .vb-petal,
+  .vb-pulse-ring,
+  .vb-scroll-drop,
+  .vb-eq-bar,
+  .vb-float {
+    animation: none !important;
+  }
+  .vb-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
