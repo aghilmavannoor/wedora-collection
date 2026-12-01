@@ -23,8 +23,23 @@ export const DESIGN_CATEGORIES = [
 
 export const INVITATION_DESIGNS = [
   {
-    id: 'royal-nikah',
+    id: 'peach-nikah',
     number: '01',
+    name: 'Peach Nikah',
+    subtitle: 'Soft & Sacred',
+    description:
+      'Blush-peach wax-seal envelope opening, Qur’anic verses, family introductions, Hijri calendar, live countdown & Kozhikode ceremony pass.',
+    categories: ['Royal', 'Floral', 'Traditional'],
+    coverImage: '/images/cover-01-sinan-peach.jpg',
+    palette: ['#FAF7F2', '#F3C7D5', '#C9A84C'],
+    styleTag: 'Peach Envelope & Sacred Nikah',
+    externalUrl: 'https://sinannasleena-peach.vercel.app/',
+    isExternalLive: true,
+    coupleExample: 'Muhammed Sinan & Nasleena Nasrin',
+  },
+  {
+    id: 'royal-nikah',
+    number: '02',
     name: 'Royal Nikah',
     subtitle: 'Elegant & Timeless',
     description:
@@ -39,7 +54,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'velvet-blossom',
-    number: '02',
+    number: '03',
     name: 'Velvet Blossom',
     subtitle: 'Editorial & Romantic',
     description:
@@ -54,7 +69,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'floral-romance',
-    number: '03',
+    number: '04',
     name: 'Floral Romance',
     subtitle: 'Soft & Graceful',
     description:
@@ -68,7 +83,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'minimal-elegance',
-    number: '04',
+    number: '05',
     name: 'Minimal Elegance',
     subtitle: 'Simple & Stylish',
     description:
@@ -82,7 +97,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'dreamy-night',
-    number: '05',
+    number: '06',
     name: 'Dreamy Night',
     subtitle: 'Magical & Romantic',
     description:
@@ -96,7 +111,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'nature-vibes',
-    number: '06',
+    number: '07',
     name: 'Nature Vibes',
     subtitle: 'Fresh & Elegant',
     description:
@@ -110,7 +125,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'golden-mandap',
-    number: '07',
+    number: '08',
     name: 'Golden Mandap',
     subtitle: 'Auspicious & Divine',
     description:
@@ -124,7 +139,7 @@ export const INVITATION_DESIGNS = [
   },
   {
     id: 'kasavu-heritage',
-    number: '08',
+    number: '09',
     name: 'Kasavu Heritage',
     subtitle: 'Classic & Sacred',
     description:
